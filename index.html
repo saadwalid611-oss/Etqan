@@ -187,6 +187,18 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
+<!-- Snap Pixel Code -->
+<script type='text/javascript'>
+(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
+{a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
+a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
+r.src=n;var u=t.getElementsByTagName(s)[0];
+u.parentNode.insertBefore(r,u);})(window,document,
+'https://sc-static.net/scevent.min.js');
+snaptr('init', 'e2536da9-608a-4baf-8672-3773e382169b');
+snaptr('track', 'PAGE_VIEW');
+</script>
+<!-- End Snap Pixel Code -->
 </head>
 <body>
 <header class="hero">
@@ -286,5 +298,32 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </script>
 <!-- TikTok Events End -->
 
+<!-- Snap Events: service view and contact clicks (call / WhatsApp links only) -->
+<script>
+(function () {
+  function snapViewContent() {
+    if (typeof window.snaptr === "function") {
+      window.snaptr("track", "VIEW_CONTENT", { item_category: "home-services" });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", snapViewContent, { once: true });
+  } else { snapViewContent(); }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("a") : null;
+    if (!link || typeof window.snaptr !== "function") return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("tel:") === 0 || href.indexOf("https://wa.me/") === 0) {
+      window.snaptr("track", "CUSTOM_EVENT_1", {
+        description: href.indexOf("tel:") === 0 ? "phone_call" : "whatsapp"
+      });
+    }
+  }, true);
+})();
+</script>
+<!-- Snap Events End -->
+
 </body>
 </html>
+
